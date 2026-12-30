@@ -19,30 +19,30 @@ if (typeof window !== 'undefined') {
 
 // Official Live Rates from Korea Gold Exchange (koreagoldx.co.kr 100% Exact Official Rates)
 let REALTIME_STANDARD_RATES = {
-  "24K_buy": 681000,
-  "24K_sell": 604000,
-  "18K_sell": 444000,
-  "14K_sell": 344300,
-  "PT_buy": 259000,
-  "PT_sell": 210000,
-  "AG_buy": 7570,
-  "AG_sell": 6470
+  "24K_buy": 671000,
+  "24K_sell": 600000,
+  "18K_sell": 441000,
+  "14K_sell": 342000,
+  "PT_buy": 260000,
+  "PT_sell": 211000,
+  "AG_buy": 7410,
+  "AG_sell": 6330
 };
 
 let REALTIME_RATE_CHANGES = {
-  "24K_buy_diff": 0,
-  "24K_buy_per": 0,
-  "24K_sell_diff": 2000,
-  "24K_sell_per": 0.33,
-  "18K_sell_diff": 1500,
-  "18K_sell_per": 0.34,
-  "14K_sell_diff": 1100,
-  "14K_sell_per": 0.32,
-  "PT_sell_diff": 0,
-  "PT_sell_per": 0,
-  "AG_sell_diff": 60,
-  "AG_sell_per": 0.93,
-  "date": "2026.12.29"
+  "24K_buy_diff": -10000,
+  "24K_buy_per": -1.49,
+  "24K_sell_diff": -4000,
+  "24K_sell_per": -0.67,
+  "18K_sell_diff": -3000,
+  "18K_sell_per": -0.68,
+  "14K_sell_diff": -2300,
+  "14K_sell_per": -0.67,
+  "PT_sell_diff": 1000,
+  "PT_sell_per": 0.47,
+  "AG_sell_diff": -140,
+  "AG_sell_per": -2.21,
+  "date": "2026.12.30"
 };
 
 let currentRates = { ...REALTIME_STANDARD_RATES };
