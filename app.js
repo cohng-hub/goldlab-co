@@ -2887,7 +2887,8 @@ function OpenMyPageOrLogin(e) {
 }
 
 function OpenWholesaleOrAlert(e) {
-  if (!currentUser || currentUser.userType !== 'BIZ') {
+  const isMaster = currentUser && (currentUser.role === 'MASTER_ADMIN' || currentUser.role === 'STAFF');
+  if (!currentUser || (!isMaster && currentUser.userType !== 'BIZ')) {
     if (e) e.preventDefault();
     alert('🏢 B2B 도매센터는 사업자등록증이 인증된 사업자 회원 전용 공간입니다.\n사업자 계정으로 로그인 또는 사업자 회원가입을 진행해주세요.');
     OpenAuthModal('login_biz');
