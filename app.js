@@ -1864,7 +1864,7 @@ function UpdateAuthUI() {
   if (currentUser) {
     const isMaster = currentUser.role === 'MASTER_ADMIN' || currentUser.role === 'STAFF';
     const isBiz = currentUser.userType === 'BIZ';
-    const isApprovedBiz = isBiz && currentUser.status === 'B2B_APPROVED';
+    const isApprovedBiz = isBiz && (currentUser.role === 'B2B_APPROVED' || currentUser.status === 'B2B_APPROVED');
 
     if (slot) {
       if (isMaster) {
@@ -2909,8 +2909,8 @@ function CheckWholesaleAccess() {
   if (!gateEl || !contentEl) return;
 
   const isMaster = currentUser && (currentUser.role === 'MASTER_ADMIN' || currentUser.role === 'STAFF');
-  const isApprovedBiz = currentUser && currentUser.userType === 'BIZ' && currentUser.status === 'B2B_APPROVED';
-  const isPendingBiz = currentUser && currentUser.userType === 'BIZ' && currentUser.status === 'B2B_PENDING';
+  const isApprovedBiz = currentUser && currentUser.userType === 'BIZ' && (currentUser.role === 'B2B_APPROVED' || currentUser.status === 'B2B_APPROVED');
+  const isPendingBiz = currentUser && currentUser.userType === 'BIZ' && !isApprovedBiz && (currentUser.role === 'B2B_PENDING' || currentUser.status === 'B2B_PENDING');
 
   if (isMaster || isApprovedBiz) {
     gateEl.style.display = 'none';

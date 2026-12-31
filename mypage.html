@@ -915,7 +915,7 @@
     <p>© 2026 GoldLab & Co. All Rights Reserved.</p>
   </footer>
 
-  <script src="app.js?v=202612310815"></script>
+  <script src="app.js?v=202612311722"></script>
   <script>
     document.addEventListener('DOMContentLoaded', async () => {
       // 1. Check Auth
@@ -945,7 +945,7 @@
       document.getElementById('clientProfileEmail').innerText = currentUser.email;
       document.getElementById('clientProfilePhone').innerText = currentUser.phone || '미등록';
       document.getElementById('clientProfileTier').innerText = currentUser.tier || 'SILVER';
-      if (currentUser.userType === 'BIZ' && currentUser.status === 'B2B_APPROVED') {
+      if (currentUser.userType === 'BIZ' && (currentUser.role === 'B2B_APPROVED' || currentUser.status === 'B2B_APPROVED')) {
         const b = document.getElementById('clientProfileB2b');
         if (b) b.style.display = 'inline-block';
       }
@@ -1526,8 +1526,8 @@
 
         tbody.innerHTML = res.users.map(u => {
           const isBiz = u.userType === 'BIZ';
-          const isPending = isBiz && u.status === 'B2B_PENDING';
-          const isApproved = isBiz && u.status === 'B2B_APPROVED';
+          const isApproved = isBiz && (u.role === 'B2B_APPROVED' || u.status === 'B2B_APPROVED');
+          const isPending = isBiz && !isApproved && (u.role === 'B2B_PENDING' || u.status === 'B2B_PENDING');
 
           const b2bAction = isPending
             ? `<button class="btn btn-gold btn-sm" onclick="SetB2bStatus('${u.id}', 'B2B_APPROVED')"><i class="fa-solid fa-check"></i> 도매승인</button>`
