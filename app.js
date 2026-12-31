@@ -1834,7 +1834,7 @@ async function LoadAuthState() {
   }
   try {
     const res = await ApiRequest('/api/auth/me');
-    if (res && res.success && res.user) {
+    if (res && (res.success || res.authenticated) && res.user) {
       currentUser = res.user;
       localStorage.setItem('goldlab_active_user', JSON.stringify(currentUser));
     } else {

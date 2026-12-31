@@ -376,11 +376,12 @@ async function handleApiRequest(req, res, parsedUrl, body) {
 
   if (pathname === '/api/auth/me' && method === 'GET') {
     if (!currentUser) {
-      return sendJSON(res, 200, { authenticated: false, user: null });
+      return sendJSON(res, 200, { success: false, authenticated: false, user: null });
     }
     const db = getDB();
     const balances = calculateUserBalances(currentUser.id, db);
     return sendJSON(res, 200, {
+      success: true,
       authenticated: true,
       user: {
         id: currentUser.id,
