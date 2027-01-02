@@ -25,24 +25,24 @@ let REALTIME_STANDARD_RATES = {
   "14K_sell": 343800,
   "PT_buy": 270000,
   "PT_sell": 219000,
-  "AG_buy": 7570,
-  "AG_sell": 6470
+  "AG_buy": 7560,
+  "AG_sell": 6460
 };
 
 let REALTIME_RATE_CHANGES = {
-  "24K_buy_diff": 1000,
-  "24K_buy_per": 0.15,
+  "24K_buy_diff": 0,
+  "24K_buy_per": 0,
   "24K_sell_diff": 0,
   "24K_sell_per": 0,
   "18K_sell_diff": 0,
   "18K_sell_per": 0,
   "14K_sell_diff": 0,
   "14K_sell_per": 0,
-  "PT_sell_diff": 2000,
-  "PT_sell_per": 0.91,
-  "AG_sell_diff": 60,
-  "AG_sell_per": 0.93,
-  "date": "2027.01.01"
+  "PT_sell_diff": 0,
+  "PT_sell_per": 0,
+  "AG_sell_diff": -10,
+  "AG_sell_per": -0.15,
+  "date": "2027.01.02"
 };
 
 let currentRates = { ...REALTIME_STANDARD_RATES };
